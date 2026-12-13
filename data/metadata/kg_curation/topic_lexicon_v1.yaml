@@ -1,0 +1,56 @@
+# KG paper curation --- topic lexicon v1 (work package P7a; D-082).
+#
+# Four subtopics requested by Alvi's group. Per subtopic:
+#   core_terms       at least one must occur in a section (the lists of the work package, verbatim);
+#   context_terms    at least one must co-occur in the SAME section (verbatim);
+#   *_inflections    plural forms of listed terms only (the work package allows "obvious inflections (plural, -ing,
+#                    -ed)"); kept apart from the verbatim lists so the additions are auditable. Matched like the lists;
+#   sector_boost     sector names of `_araiadoc_tags.critical_infrastructure.sectors[].sector` (labels written by JL's
+#                    pipeline, an external model) that add a boost to the rank score; never a gate;
+#   proximity_chars  only water_pump_power_outage: a core and a context term must occur in the same section with at most
+#                    this many characters between the two matches.
+# Matching (scripts/litcollect/curate_kg_papers.py): whole word, case-insensitive, no stemming, per section; a phrase
+# cannot straddle a section boundary (the run_query.py matcher).
+version: topic_lexicon_v1
+subtopics:
+  power_overheat:
+    core_terms: [overheat, overheating, thermal overload, hot-spot temperature, hotspot temperature,
+                 conductor temperature, transformer temperature, thermal limit, thermal rating,
+                 derating, cooling failure, ampacity]
+    core_inflections: [overheated, overheats, thermal overloads, hot-spot temperatures, hotspot temperatures,
+                       conductor temperatures, transformer temperatures, thermal limits, thermal ratings,
+                       cooling failures]
+    context_terms: [transformer, substation, transmission line, distribution line, conductor,
+                    generator, power plant, switchgear, cable, power grid, electricity]
+    context_inflections: [transformers, substations, transmission lines, distribution lines, conductors,
+                          generators, power plants, cables, power grids]
+    sector_boost: ["Energy"]
+  power_failure_outage:
+    core_terms: [power outage, power outages, blackout, blackouts, equipment failure,
+                 transformer failure, line trip, line tripping, cascading failure, cascading outage,
+                 load shedding, forced outage, loss of supply, grid failure, power failure]
+    core_inflections: [equipment failures, transformer failures, line trips, cascading failures, cascading outages,
+                       forced outages, grid failures, power failures]
+    context_terms: [transformer, substation, transmission, distribution, generator, power plant,
+                    power grid, electricity, utility]
+    context_inflections: [transformers, substations, generators, power plants, power grids, utilities]
+    sector_boost: ["Energy"]
+  water_pump_failure:
+    core_terms: [pump failure, pump failures, pump station failure, pumping station failure,
+                 lift station failure, pump outage, pump breakdown, pump trip, pumps failed,
+                 failure of pumps, failure of the pump]
+    core_inflections: [pump station failures, pumping station failures, lift station failures, pump outages,
+                       pump breakdowns, pump trips]
+    context_terms: [water supply, water distribution, wastewater, sewage, sewer, treatment plant,
+                    pumping station, lift station, drinking water, water utility]
+    context_inflections: [sewers, treatment plants, pumping stations, lift stations, water utilities]
+    sector_boost: ["Water and Wastewater Systems"]
+  water_pump_power_outage:
+    core_terms: [pump, pumps, pumping station, lift station]
+    core_inflections: [pumping stations, lift stations]
+    context_terms: [power outage, power outages, blackout, loss of power, power failure,
+                    power loss, electricity supply, backup generator, backup power, standby generator]
+    context_inflections: [blackouts, power failures, backup generators, standby generators]
+    sector_boost: ["Water and Wastewater Systems"]
+    proximity_chars: 300
+    note: both a core term and a context term must appear in the same section AND within 300 characters of each other; this is the only subtopic with a proximity rule

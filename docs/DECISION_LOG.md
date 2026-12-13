@@ -3852,3 +3852,40 @@ code emits, and the next GUIDANCE packet still chooses.
   `artifacts/benchmark/review/P5_display_edits_v1_checks.json`, `artifacts/benchmark/review/ALVI_SAMPLE_ITEMS_2026-11-25.md`,
   `artifacts/benchmark/review/ALVI_SAMPLE_ITEMS_2026-11-25_notes.md`, `tests/test_p5d.py`, `tests/test_p5c.py`,
   `docs/P5_INFRA_IMPACT_DESIGN.md` §25 -- §28.
+
+## D-081 --- Own benchmark-generation pipeline paused; joint KG-based benchmark with Alvi's group
+
+- **Date:** 2026-12-13 (as given in work package P7a; the work package places the meeting on 2026-12-14 --- see *For
+  confirmation*).
+- **Status:** **decided** (owner: Kaiyuan, 2026-12-13).
+- **Decision.** The project's own benchmark-generation pipeline is paused after the 2026-12-14 group meeting. The final target
+  is a hazard -> infrastructure benchmark built jointly with Alvi's group using a knowledge-graph based method. The project's
+  near-term role is supporting that method: paper curation now (P7a, D-082), possibly testing published KG-construction methods
+  later. Items P2 to P5 remain unmerged on `work/meeting-2026-10-22` pending GUIDANCE review.
+- **Recorded (EXECUTOR, P7a).** Work moves to `work/kg-paper-curation` (from `dcd884e`). Nothing about the benchmark items,
+  packets or synthesis agents is changed. `docs/PROJECT_STATE.md` and `docs/MENTOR_BRIEF.md` (a placeholder line for the
+  meeting, "to be confirmed by Kaiyuan").
+- **For confirmation:** the decision date (2026-12-13) precedes the meeting date it refers to (2026-12-14); both recorded as
+  given.
+- **Affected files:** `docs/PROJECT_STATE.md`, `docs/MENTOR_BRIEF.md`.
+
+## D-082 --- KG paper curation criteria
+
+- **Date:** 2026-12-13.
+- **Status:** **decided** (CONTROL, work package P7a).
+- **Decision.** At most 50 papers from LITCORPUS-03 for Alvi's group, on four subtopics (power: equipment overheat; equipment
+  failure or power outage; water / wastewater: pump failure; pump failure due to power outage), by the criteria of
+  `docs/KG_PAPER_CURATION.md`: lexicon pools (core + context term per section; 300-character proximity for pump + power
+  outage), deterministic quality metrics with hard cuts and a quality score, a shortlist of 40 per subtopic by
+  `0.5 topical + 0.4 quality + 0.1 sector_boost`, one model pass (`openai/gpt-oss-120b`, no tuning), selection by Kaiyuan
+  from the ranked sheets. Sector labels (JL's pipeline) boost only, never gate.
+- **Recorded (EXECUTOR, P7a).** `data/metadata/kg_curation/topic_lexicon_v1.yaml` (the lists verbatim, plurals in separate
+  `*_inflections` lists); `scripts/litcollect/curate_kg_papers.py` v1.0 (`pool`, `quality`, `shortlist`, `judge`, `rank`,
+  `package`; each stage's `summary.json` is the run evidence, as for the other Polaris tools); `tests/test_curate_kg_papers.py`.
+  The index stores the section text, so the proximity rule runs from the index (no fallback to the source JSON needed).
+- **For confirmation:** the implementation readings (a) -- (f) of `docs/KG_PAPER_CURATION.md` §5: reference sections do not
+  count for the pool; line ratios over non-empty body lines; sector-label matching by normalised name or leading-word prefix;
+  final ranking per subtopic over that subtopic's shortlist only; the judge's abstract capped at 3,000 characters; replies cut
+  by the 1500 output limit handled by the corrective turn, then `judge_failed`.
+- **Affected files:** `data/metadata/kg_curation/topic_lexicon_v1.yaml`, `scripts/litcollect/curate_kg_papers.py`,
+  `tests/test_curate_kg_papers.py`, `docs/KG_PAPER_CURATION.md`, `CLAUDE.md` (run-evidence line), `.gitattributes`.

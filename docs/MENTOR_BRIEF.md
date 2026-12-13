@@ -534,6 +534,18 @@ questions asked with the 2026-11-19 sheet was answered).
 groups; broader hazard words in impact statements). The last two were decided by the COORDINATOR the same day (D-069a,
 D-073a); the knowledge-graph note's three questions (KG-1 -- KG-3, D-072a) were added.
 
+### 2026-12-14 — group meeting
+
+**Outcome: to be confirmed by Kaiyuan** (exact wording to follow). As set out in work package P7a: the project's own
+benchmark-generation pipeline is paused; the final target is a hazard -> infrastructure benchmark built jointly with Alvi's
+group using a knowledge-graph based method; the near-term role is supporting that method --- first a curated set of at most
+50 papers from the critical-infrastructure corpus (power: overheat, failure / outage; water / wastewater: pump failure, pump
+failure due to power outage) for testing published KG-construction methods.
+
+**Follows:** D-081 (direction), D-082 (curation criteria; `docs/KG_PAPER_CURATION.md`).
+
+**No column status moved.** Nothing is recorded in `data/metadata/resolutions.yaml` until Kaiyuan's wording is in.
+
 ---
 
 **How this file is maintained.** After each meeting Kaiyuan pastes his notes — the answers as the mentor gave them, in the mentor's own words where possible — to the COORDINATOR. The EXECUTOR then makes one commit per meeting that updates three things together: this file (a new row in *Answers received*, a filled-in *Meeting log* entry, and a rewritten *Status in five lines*), `data/metadata/resolutions.yaml` (one record per answer, carrying the date, the source, the verbatim statement, and the columns it settles), and `docs/DECISION_LOG.md` (the decision to accept that answer). An answer that names no columns is still recorded — it just moves no column, and the file says so rather than guessing which columns were meant.

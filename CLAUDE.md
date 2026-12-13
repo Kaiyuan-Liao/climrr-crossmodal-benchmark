@@ -173,6 +173,9 @@ Since the P5c hotfix (D-073c, D-077) `litsynth_agent.py` is v5.3 (two-hop wordin
 same run evidence as v5); v5.2, which never ran, is held by its bytes at the hotfix base commit (`climrr.p5c.held_bytes`).
 Since the litsynth v5.4 package (D-075a) `litsynth_agent.py` is v5.4 (rung-8 answer shape v2, post-checks v3.5; same run evidence
 as v5); v5.3, which ran synthesis infra run 1, is held by its bytes at the package base commit (`climrr.p5c2.held_bytes`).
+P7a (D-082) adds `scripts/litcollect/curate_kg_papers.py` v1.0, run on Polaris: each stage's `summary.json` is the run
+evidence, with the judge's `agent.log`, per-paper `results/<id>.json`, `raw/<id>/prompt_user.txt` / `response.json`,
+`judged.jsonl` and `judged.csv`.
 
 ## Knowledge-refresh staging
 
