@@ -1,0 +1,58 @@
+# KG paper curation: selection v1 (proposed by CONTROL 2026-12-13, to be confirmed by Kaiyuan)
+# Source: kg_curation/run1 (lexicon 94db6433…, script b27663f9…, judge run 2026-12-13, 143 papers).
+# Rule used: judge fit >= 2 for the assigned subtopic, readability 3 unless noted, topic is the paper's
+# subject rather than a constraint in an optimisation; one subtopic per paper. Papers whose title field
+# is broken in the source (a date, a name, "Citation") are kept only when fit = 3 and are marked
+# title_broken so the manifest can say so. 45 entries (alternates removed at Kaiyuan's direction, 2026-12-13).
+version: selection_v1
+max_papers: 50
+selection:
+  # ---------------- Power: equipment overheat (15) ----------------
+  - {paper_id: "230608209", subtopic: power_overheat, note: "oil-immersed transformer thermal energy limit"}
+  - {paper_id: "36741303",  subtopic: power_overheat, note: "transformer failure probability, overheating fault modes"}
+  - {paper_id: "244213613", subtopic: power_overheat, note: "overload-induced cable overheating and early fire"}
+  - {paper_id: "153313509", subtopic: power_overheat, note: "transformer winding hot-spot temperature monitoring"}
+  - {paper_id: "270330602", subtopic: power_overheat, note: "thermography for overheating in power equipment"}
+  - {paper_id: "234109816", subtopic: power_overheat, note: "submarine cable overheating and insulation aging"}
+  - {paper_id: "116798225", subtopic: power_overheat, note: "heating effects in distribution cables"}
+  - {paper_id: "115151014", subtopic: power_overheat, note: "transformer insulation thermal modelling, hot-spot aging"}
+  - {paper_id: "253221028", subtopic: power_overheat, note: "transformer load and temperature monitoring, overheating detection"}
+  - {paper_id: "275237821", subtopic: power_overheat, note: "transformer thermal anomaly detection, digital twin"}
+  - {paper_id: "85452825",  subtopic: power_overheat, note: "cable joint overheating via connector resistance"}
+  - {paper_id: "235301913", subtopic: power_overheat, note: "transformer overheating fault diagnosis from dissolved gas"}
+  - {paper_id: "249802315", subtopic: power_overheat, note: "survey: dynamic thermal rating of lines (thermal limits)"}
+  - {paper_id: "211115114", subtopic: power_overheat, note: "line thermal inertia and post-contingency overloads"}
+  - {paper_id: "270754523", subtopic: power_overheat, note: "gas-insulated line heat transfer and temperature limits"}
+  # ---------------- Power: equipment failure or power outage (15) ----------------
+  - {paper_id: "253107811", subtopic: power_failure_outage, note: "hazard-induced vs managed outages, social/spatial disparities"}
+  - {paper_id: "233231322", subtopic: power_failure_outage, note: "cascading failure, islanding, blackout prevention"}
+  - {paper_id: "2035131",   subtopic: power_failure_outage, note: "nonlocal cascading failures in grids", title_broken: true}
+  - {paper_id: "117700820", subtopic: power_failure_outage, note: "review: storage and power system reliability/outages"}
+  - {paper_id: "253366520", subtopic: power_failure_outage, note: "distribution fault monitoring and outage duration"}
+  - {paper_id: "17476921",  subtopic: power_failure_outage, note: "economic cost of power interruptions"}
+  - {paper_id: "253278225", subtopic: power_failure_outage, note: "critical facility resilience during grid outages"}
+  - {paper_id: "225636306", subtopic: power_failure_outage, note: "transmission grid resilience to cascading outages"}
+  - {paper_id: "252823231", subtopic: power_failure_outage, note: "cascading faults and blackout in AC/DC grid"}
+  - {paper_id: "212655910", subtopic: power_failure_outage, note: "power failure sensing and outage management"}
+  - {paper_id: "146088006", subtopic: power_failure_outage, note: "blackout prevention under extreme weather"}
+  - {paper_id: "274982519", subtopic: power_failure_outage, note: "space weather, transformer damage and outage risk"}
+  - {paper_id: "273847908", subtopic: power_failure_outage, note: "equipment failure case reports (8 equipment types)"}
+  - {paper_id: "257894204", subtopic: power_failure_outage, note: "hurricane-induced line faults and outages; readability 2"}
+  - {paper_id: "251637613", subtopic: power_failure_outage, note: "snowstorm cascading impacts: power outage to water supply", title_broken: true}
+  # ---------------- Water: pump failure (8) ----------------
+  - {paper_id: "236096214", subtopic: water_pump_failure, note: "water hammer from pump failure in transmission pipeline"}
+  - {paper_id: "201830900", subtopic: water_pump_failure, note: "condition monitoring and predictive maintenance of pumps"}
+  - {paper_id: "117449915", subtopic: water_pump_failure, note: "high-rise water supply resilience to pump failures"}
+  - {paper_id: "115199922", subtopic: water_pump_failure, note: "booster station design under pump failure scenarios"}
+  - {paper_id: "232353501", subtopic: water_pump_failure, note: "water supply resilience, pump breakdown and backup power"}
+  - {paper_id: "197576310", subtopic: water_pump_failure, note: "wastewater pump wear and failure"}
+  - {paper_id: "216323612", subtopic: water_pump_failure, note: "pump anomaly and failure detection in water networks"}
+  - {paper_id: "134886429", subtopic: water_pump_failure, note: "sewer system case study: pump operation, failures, power outages"}
+  # ---------------- Water: pump failure due to power outage (7) ----------------
+  - {paper_id: "202906626", subtopic: water_pump_power_outage, note: "pump failures from power loss, pressure transients (case study)"}
+  - {paper_id: "115017915", subtopic: water_pump_power_outage, note: "pipeline failure triggered by power outage of four pumps"}
+  - {paper_id: "59440530",  subtopic: water_pump_power_outage, note: "negative pressures from power-failure pump shutdowns"}
+  - {paper_id: "263643825", subtopic: water_pump_power_outage, note: "transient response after pump power failure; 13k words"}
+  - {paper_id: "110218430", subtopic: water_pump_power_outage, note: "transient analysis guidelines, pump trip and power failure"}
+  - {paper_id: "219606021", subtopic: water_pump_power_outage, note: "well pumps disabled by hurricane power outages"}
+  - {paper_id: "236307413", subtopic: water_pump_power_outage, note: "transients from sudden pump power outage; 2.7k words", title_broken: true}
